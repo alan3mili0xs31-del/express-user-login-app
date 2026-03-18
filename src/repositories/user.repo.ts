@@ -3,9 +3,11 @@ import { type User } from '../models/user.model.js';
 
 export class UserMemoryRepo implements IUserRepo  {
   private users: User[] = [];
+  private currId = this.users.length;
 
   save(newUser: User) {
     this.users.push(newUser);
+    ++this.currId;
     return newUser;
   }
 
@@ -13,8 +15,8 @@ export class UserMemoryRepo implements IUserRepo  {
     return this.users;
   }
 
-  getById(id: number) {
-    return this.users.find(user => user.id === id);
+  find(username: string) {
+    return this.users.find(user => user.username === username);
   }
 
   update(changes: User) {
@@ -24,8 +26,12 @@ export class UserMemoryRepo implements IUserRepo  {
   }
 
   delete(id: number) {
-    const wasDeleted = this.getById(id) !== undefined;
+    const wasDeleted = this.users.find(user => user.id === id) !== undefined;
     this.users = this.users.filter(user => user.id !== id);
     return wasDeleted;
+  }
+
+  getNextId(): number {
+    return this.currId + 1;
   }
 }
