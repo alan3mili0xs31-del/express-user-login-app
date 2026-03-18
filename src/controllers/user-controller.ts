@@ -1,16 +1,12 @@
 import type { Request, Response, NextFunction } from 'express';
 import type { User } from '../models/user.model.js';
-//import { UserService } from '../services/user.service.ts';
-import { type JwtPayload } from 'jsonwebtoken';
-
-// const userService = new UserService();
+import { userService } from '../global/global-vars.js';
 
 export const register = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const {username, password} = req.body;
-    // SEND USERNAME AND PASSWORD TO SERVICE.REGISTER
-    // const user: User; // dto for create
-    res.status(201).json({data: 'New user created'});
+    const newUser: User = await userService.register({username, password});
+    res.status(201).json({data: newUser, message: 'New user created!'});
   }
   catch (error) {
     next(error);
@@ -20,9 +16,8 @@ export const register = async (req: Request, res: Response, next: NextFunction) 
 export const login = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const {username, password} = req.body;
-    // SEND USERNAME AND PASSWORD TO SERVICE.login AND RETURN TOKEN
-    // const token: JwtPayload; // dto for create
-    res.status(201).json({accesToken: 'Here is your access token'});
+    const token: string = await userService.login({username, password});
+    res.status(201).json({accesToken: token, message: 'Here is your access token!'});
   }
   catch (error) {
     next(error);

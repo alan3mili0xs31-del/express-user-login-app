@@ -49,4 +49,8 @@ export class UserService {
     if (match !== undefined)
       throw new Error('Username provided is already in use.');
   }
+
+  async findAll(){
+    return this.userRepo.getAll();
+  }
 }
