@@ -21,7 +21,7 @@ import { AccessTokenProvider } from "./services/access-token-provider.js";
     const token = await service.login(data);
     console.log('token provided', token);
 
-    const decoded = await new AccessTokenProvider().isValidToken(token);
+    const decoded = await new AccessTokenProvider().decodeToken(token);
     console.log(decoded);
   }
   catch (error) {

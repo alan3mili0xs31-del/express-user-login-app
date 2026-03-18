@@ -20,7 +20,7 @@ export class AccessTokenProvider {
     })
   }
 
-  isValidToken(token: string) {
+  decodeToken(token: string) {
     return new Promise<JwtPayload>((resolve, reject) => {
       jwt.verify(token, envConfig.secret, (err, decoded) => {
         if (err !== null)
