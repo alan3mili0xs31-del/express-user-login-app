@@ -1,0 +1,20 @@
+{
+  "name": "user-login-app",
+  "version": "1.0.0",
+  "description": "This a small project in which I'll implement user registration and login for authentication",
+  "homepage": "https://github.com/alan3mili0xs31-del/express-user-login-app#readme",
+  "bugs": {
+    "url": "https://github.com/alan3mili0xs31-del/express-user-login-app/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alan3mili0xs31-del/express-user-login-app.git"
+  },
+  "license": "MIT",
+  "author": "Alan Olaya Toscano <alan3mili0xs31@gmail.com>",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
